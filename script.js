@@ -29,42 +29,84 @@ function playRound(humanChoice, computerChoice){
         (humanChoice == paper && computerChoice == paper) || 
         (humanChoice == scissors && computerChoice == scissors)
     ) {
+        roundsPlayed += 1;
+        draws += 1;
         console.log(`Draw! You both picked ${humanChoice}`);
-        return DRAW;
+        result.textContent = "Result: Draw!";
     }
     else if (
         (humanChoice == paper && computerChoice == scissors) ||
         (humanChoice == rock && computerChoice == paper) ||
         (humanChoice == scissors && computerChoice == rock)
     ) {
+        roundsPlayed += 1; 
+        computerScore += 1;
+        result.textContent = "Result: You lost!";
         console.log(`You lost! ${computerChoice} beats ${humanChoice}`);
-        return COMPUTERWON;
     } else {
+        roundsPlayed += 1;
+        humanScore += 1;
+        result.textContent = "Result: You won!";
         console.log(`You won! ${humanChoice} beats ${computerChoice}`);
-        return HUMANWON;
+    }
+
+    computerPicked.textContent = `Computer picked: ${computerChoice}`;
+    humanPicked.textContent = `Human picked: ${humanChoice}`;
+
+    computerScoreDiv.textContent = computerScoreDiv.textContent.slice(0, -1) + computerScore;
+    humanScoreDiv.textContent = humanScoreDiv.textContent.slice(0, -1) + humanScore;
+    drawScoreDiv.textContent = drawScoreDiv.textContent.slice(0, -1) + draws;
+
+    if (roundsPlayed == 5) {
+        alert ("Played 5 games!");
+        humanScore = 0;
+        computerScore = 0;
+        draws = 0;
+        roundsPlayed = 0;
+
+        computerPicked.textContent = "Computer picked: ";
+        humanPicked.textContent =  "Human picked: ";
+        result.textContent = "Result: ";
+
+        computerScoreDiv = "Computer Score: 0";
+        humanScoreDiv.textContent = "Human Score: 0";
+        drawScoreDiv.textContent = "Draws: 0";
+
+        console.log(humanScore);
+        console.log(computerScore);
+        console.log(draws);
+        console.log(roundsPlayed);
     }
 }
 
-function playGame() {
-    let matchResult = null
-    for (let i = 0; i <= 4; i++) {
-        matchResult = playRound(getUserChoice(), getComputerChoice())
-        if (matchResult == COMPUTERWON) {
-            computerScore += 1
-        } else if (matchResult == HUMANWON) {
-            humanScore += 1
-        } else if (matchResult == DRAW) {
-            draws += 1
-        }
-    }
-    console.log(`Human scored: ${humanScore}`)
-    console.log(`Computer score: ${computerScore}`)
-    console.log(`Draws: ${draws}`)
+let humanScore = 0;
+let computerScore = 0;
+let draws = 0;
+let roundsPlayed = 0;
+
+let humanScoreDiv = document.querySelector("#humanScore");
+let computerScoreDiv = document.querySelector("#computerScore");
+let drawScoreDiv = document.querySelector("#drawScore");
+let buttons = document.querySelectorAll(".selectionButton");
+
+let resultsDiv = document.querySelector(".results");
+
+let computerPicked = document.createElement("div");
+let humanPicked = document.createElement("div");
+let result = document.createElement("div");
+
+computerPicked.textContent = "Computer picked: ";
+humanPicked.textContent = "Human picked: ";
+result.textContent = "Result: ";
+
+resultsDiv.append(computerPicked);
+resultsDiv.append(humanPicked);
+resultsDiv.append(result);
+
+for (let button of buttons) {
+    button.addEventListener('click', () => {
+        let computerChoice = getComputerChoice();
+        let humanChoice = button.textContent.toLowerCase();
+        playRound(humanChoice, computerChoice);
+    });
 }
-
-
-let humanScore = 0
-let computerScore = 0
-let draws = 0
-
-playGame()
